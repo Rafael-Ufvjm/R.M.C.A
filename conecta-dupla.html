@@ -905,10 +905,11 @@
   <script>
     (() => {
       'use strict';
-      const T = 32, COLS = 30, ROWS = 17, CW = COLS * T, CH = ROWS * T;
-      const ROPE_L = 144, STAM = 300, GRAB_R = 28;
-      const DOORS = { P: 'p', Q: 'q', H: 'h' }, BRIDGES = { R: 'r', S: 's' };
-      const PCOL = { p: '#b06cff', q: '#2fd4b5', r: '#ffd23f', s: '#5ee06a', h: '#ff5ca8' };
+      const T = 32, ROWS = 17, CW = 960, CH = ROWS * T;
+      let COLS = 30, camX = 0;
+      const ROPE_L = 160, STAM = 480, GRAB_R = 28, AIR_MAX = 3.6, SWING_PUMP = 0.35, SWING_MAX = 12;
+      const DOORS = { P: 'p', Q: 'q', H: 'h' }, BRIDGES = { R: 'r', S: 's', T: 't', U: 'u' };
+      const PCOL = { p: '#b06cff', q: '#2fd4b5', r: '#ffd23f', s: '#5ee06a', h: '#ff5ca8', t: '#38bdf8', u: '#e879f9' };
       const PC = { A: '#2f80ff', B: '#ff8a1f' };
       const CONDS = { livre: 'Comunicação livre', silencio: 'Em silêncio (sem falar)', gestos: 'Só gestos' };
       const GAMES = { classico: { name: 'Clássico', ic: '🚪', sub: 'Portas, placas e poças coloridas' }, corda: { name: 'Corda', ic: '🪢', sub: 'Amarrados: segurar, balançar e puxar' } };
@@ -934,137 +935,225 @@
         classico: [
           {
             name: 'Abre pra mim?', concept: 'Interdependência e coordenação',
-            tip: 'A porta só abre enquanto alguém fica em cima da placa roxa. Um segura para o outro passar e depois vocês trocam de papel. Cores: o <b class="a">J1 (cachecol azul)</b> atravessa a água azul e o <b class="b">J2 (cachecol laranja)</b> atravessa a lava. Cada um precisa chegar à sua porta.',
+            tip: 'A porta só abre enquanto alguém está na placa roxa: um segura, o outro passa, e depois trocam. O <b class="a">J1 (cachecol azul)</b> atravessa a água azul e o <b class="b">J2 (cachecol laranja)</b> atravessa a lava. No fim, a ponte amarela só existe enquanto alguém segura a placa amarela.',
             map: [
-              "##############################",
-              "#...........#................#",
-              "#...........#................#",
-              "#...........#................#",
-              "#...........#................#",
-              "#...........#................#",
-              "#...........#................#",
-              "#...........#................#",
-              "#...........#................#",
-              "#...........#................#",
-              "#...........#................#",
-              "#...........#.............Y..#",
-              "#...........#...####ooooo#####",
-              "#...........P................#",
-              "#...........P.#..............#",
-              "#.A.B....p..Pp#...........X..#",
-              "###################bbbbb######"]
+              "############################################################",
+              "#...........#..............................................#",
+              "#...........#..............................................#",
+              "#...........#..............................................#",
+              "#...........#..............................................#",
+              "#...........#..............................................#",
+              "#...........#..............................................#",
+              "#...........#..............................................#",
+              "#...........#..............................................#",
+              "#...........#..............................................#",
+              "#...........#..............................................#",
+              "#...........#..............................................#",
+              "#...........#...####ooooo####...F..r...........r......X..Y.#",
+              "#...........P...................######RRRRRRRR##############",
+              "#...........P.#.................######........##############",
+              "#.A.B....p..Pp#................#######........##############",
+              "###################bbbbb##############xxxxxxxx##############"]
           },
           {
             name: 'Confia em mim', concept: 'Confiança e percepção social (awareness)',
-            tip: 'A ponte amarela só existe enquanto alguém está na placa amarela. Se a pessoa sair, a ponte some! O muro final é alto demais para um só: <b>subam um na cabeça do outro</b>. Lá em cima, a placa verde cria um degrau para o parceiro.',
+            tip: 'A ponte amarela some se a pessoa sair da placa! O muro é alto demais para um só: <b>subam um na cabeça do outro</b>, e lá em cima a placa verde cria um degrau. Depois, cada um abre uma ponte para o outro atravessar a poça da cor errada.',
             map: [
-              "##############################",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#.......................s.X.Y#",
-              "#......................#######",
-              "#......................#######",
-              "#............c..d.....S#######",
-              "#.A.B..r............r..#######",
-              "##########RRRRRRRR############",
-              "##########........############",
-              "##########........############",
-              "##########xxxxxxxx############"]
+              "############################################################",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#.......................s..F...............................#",
+              "#......................##############......................#",
+              "#......................##############......................#",
+              "#............c..d.....S##############......................#",
+              "#.A.B..r............r..##############.F.TTTTT.t.UUUUU.u.X.Y#",
+              "##########RRRRRRRR######################bbbbb###ooooo#######",
+              "##########........##########################################",
+              "##########........##########################################",
+              "##########xxxxxxxx##########################################"]
           },
           {
             name: 'Cada um no seu papel', concept: 'Divisão de papéis, comunicação e decisão conjunta',
-            tip: 'Cada um tem seu caminho: o <b class="b">J2</b> vai por cima e o <b class="a">J1</b> vai por baixo. A placa de um abre a porta do outro, então combinem a ordem. No fim, a placa rosa só funciona com <b>os dois em cima ao mesmo tempo</b>.',
+            tip: 'O <b class="b">J2</b> vai por cima e o <b class="a">J1</b> por baixo: a placa de um abre a porta do outro. A placa rosa só funciona com <b>os dois juntos</b>. Depois tem pézinho no muro e uma ponte para atravessar.',
             map: [
-              "##############################",
-              "#.........................#..#",
-              "#.........................#..#",
-              "#.........................#..#",
-              "#.........................#..#",
-              "#.........................#..#",
-              "#.......###################..#",
-              "#.................Q.......#..#",
-              "#.................Q.......#..#",
-              "#.................Q..p....#..#",
-              "#.......####ooooo########.#..#",
-              "#.................P.......#..#",
-              "#.....#...........P.......#..#",
-              "#.................P.......H..#",
-              "#...#.............P.......H..#",
-              "#.AB#..........q..P.hhh...HXY#",
-              "##########bbbbb###############"]
+              "############################################################",
+              "#.........................#................................#",
+              "#.........................#................................#",
+              "#.........................#................................#",
+              "#.........................#................................#",
+              "#.........................#................................#",
+              "#.......###################................................#",
+              "#.................Q.......#................................#",
+              "#.................Q.......#................................#",
+              "#.................Q..p....#................................#",
+              "#.......####ooooo########.#................................#",
+              "#.................P.......#...........s.F....r........r.X.Y#",
+              "#.....#...........P.......#.........###########RRRRRRR######",
+              "#.................P.......H.........###########.......######",
+              "#...#.............P.......H........S###########.......######",
+              "#.AB#..........q..P.hhh...H...F.....###########.......######",
+              "##########bbbbb################################xxxxxxx######"]
+          },
+          {
+            name: 'Revezamento', concept: 'Coordenação e confiança em sequência',
+            tip: 'Fase difícil! Primeiro cada um abre uma ponte para o outro atravessar a poça da cor errada. Depois vem o muro alto (pézinho + placa verde), a porta roxa em revezamento, a ponte amarela sobre os espinhos e, no fim, a placa rosa com <b>os dois juntos</b>.',
+            map: [
+              "############################################################",
+              "#...................................#..................#...#",
+              "#...................................#..................#...#",
+              "#...................................#..................#...#",
+              "#...................................#..................#...#",
+              "#...................................#..................#...#",
+              "#...................................#..................#...#",
+              "#...................................#..................#...#",
+              "#...................................P..................H...#",
+              "#...................................P..................H...#",
+              "#...................................P..................H...#",
+              "#.............................s..Fp.P.p.r..........rhh.H.XY#",
+              "#...........................##############RRRRRRRR##########",
+              "#.......................c.dS##############........##########",
+              "#...........................##############........##########",
+              "#.AB..TTTTTT.t..UUUUUU.u.F..##############........##########",
+              "######bbbbbb####oooooo####################xxxxxxxx##########"]
+          },
+          {
+            name: 'Dois andares', concept: 'Interdependência e comunicação constante',
+            tip: 'Fase difícil! O <b class="b">J2</b> sobe para o andar de cima e o <b class="a">J1</b> vai pelo de baixo. As placas de um abrem as portas e pontes do outro, o tempo todo: falem antes de sair de cima de uma placa, senão a ponte some debaixo do parceiro!',
+            map: [
+              "############################################################",
+              "#............#.............#........................#......#",
+              "#............#.............#........................#......#",
+              "#............#.............#........................#......#",
+              "#............#.............#........................#......#",
+              "#............Q.............Q........................#......#",
+              "#............Q.............Q........................#......#",
+              "#............Q....d........Q........................#......#",
+              "#............Q.............Q........SSSSSS..........#......#",
+              "#.......p....Q.......p.....Q...r....xxxxxx..........#......#",
+              "#....##########oooooo########################.......#......#",
+              "#....########################################.......#......#",
+              "#.........P...........P.............................H......#",
+              "#...#.....P.....c.....P.............................H......#",
+              "#...#.....P...........P......RRRRRR.................H......#",
+              "#.AB#.....P........q..P..q...xxxxxx..s........F.hh..H..X.Y.#",
+              "############bbbbbb##########################################"]
           }
         ],
         corda: [
           {
             name: 'Amarrados', concept: 'Interdependência: o que um faz afeta o outro',
-            tip: 'Vocês estão presos por uma corda! <b>Segurar</b> (<kbd>S</kbd> / <kbd>↓</kbd>) prende você no chão, numa parede ou na <b>argola dourada</b>. Um pula e se pendura na argola enquanto o outro <b>balança</b> (<kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd>) até o outro lado. Quem está segurando pode <b>puxar a corda</b> com <kbd>W</kbd> / <kbd>↑</kbd>.',
+            tip: 'Vocês estão presos por uma corda! No muro alto, um sobe na cabeça do outro (pézinho) e, lá em cima, <b>segura</b> (<kbd>S</kbd> / <kbd>↓</kbd>) e <b>puxa</b> (<kbd>F</kbd> / <kbd>0</kbd>) o parceiro. Nos buracos, um segura na beirada enquanto o outro pula: se errar, fica pendurado e é puxado de volta.',
             map: [
-              "##############################",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#.........................ZZ.#",
-              "#......................#######",
-              "#............G.........#######",
-              "#.A.B..................#######",
-              "##########.............#######",
-              "##########.........F...#######",
-              "##########.......#############",
-              "##########.......#############",
-              "##########.......#############",
-              "##########.......#############",
-              "##############################"]
+              "############################################################",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#.........................................F............ZZ..#",
+              "#.............F.........................####################",
+              "#...........##########.....F............####################",
+              "#...........##########....#########.....####################",
+              "#...........##########....#########.....####################",
+              "#...........##########....#########.....####################",
+              "#.A.B.......##########....#########...######################",
+              "######################....#########.....####################",
+              "######################....#########.....####################",
+              "######################....#########.....####################",
+              "######################....#########.....####################",
+              "######################xxxx#########xxxxx####################"]
           },
           {
             name: 'Confia em mim', concept: 'Confiança e percepção social (awareness)',
-            tip: 'Duas argolas sobre os espinhos: avancem de argola em argola, um segurando enquanto o outro balança. A força das mãos acaba (barrinha em cima da cabeça), então sejam rápidos! No fim, um sobe na cabeça do outro para alcançar o alto e depois puxa o parceiro.',
+            tip: 'Plataformas pequenas sobre espinhos. Antes de cada pulo, o parceiro <b>segura</b> na beirada. Se você cair, ele te puxa. Se ninguém estiver segurando, a corda arrasta os dois! No meio do caminho tem um muro alto: pézinho e puxão.',
             map: [
-              "##############################",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#............................#",
-              "#.........................ZZ.#",
-              "#.......................######",
-              "#.........G....G........######",
-              "#.......................######",
-              "#.A.B...................######",
-              "#######.............F...######",
-              "#######............###########",
-              "#######............###########",
-              "#######............###########",
-              "########xxxxxxxx##############"]
+              "############################################################",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#.................................F........................#",
+              "#...............................#########....##....F...ZZ..#",
+              "#...............................#########.........##########",
+              "#.A.B...........................#########.........##########",
+              "##########...##.................#########.........##########",
+              "##########.........##....F......#########.........##########",
+              "##########..............#################.........##########",
+              "##########..............#################.........##########",
+              "##########..............#################.........##########",
+              "##########..............#################.........##########",
+              "##########..............#################.........##########",
+              "##########xxxxxxxxxxxxxx#################xxxxxxxxx##########"]
           },
           {
             name: 'Sincronia', concept: 'Coordenação e decisão conjunta',
-            tip: 'A corda é curta: combinem quem segura a placa roxa e quando passar. Depois da argola, quem chegou do outro lado <b>segura e puxa no mesmo momento</b> em que o parceiro solta. No final, a placa rosa precisa dos dois juntos.',
+            tip: 'A corda é curta: combinem quem segura a placa roxa e quando passar. Depois vem o muro, as plataformas sobre os espinhos e, no fim, a placa rosa que só abre com os dois em cima.',
             map: [
-              "##############################",
-              "#........#................#..#",
-              "#........#................#..#",
-              "#........#................#..#",
-              "#........#................#..#",
-              "#........#................#..#",
-              "#........#................#..#",
-              "#........#................#..#",
-              "#........#................H..#",
-              "#........#.......G........H..#",
-              "#........#................H..#",
-              "#........#............Fhh.HZZ#",
-              "#........P............########",
-              "#........P....#.......########",
-              "#........P....#.......########",
-              "#AB...p..P.Fp.#.......########",
-              "###############xxxxxxx########"]
+              "############################################################",
+              "#........#..........................................#......#",
+              "#........#..........................................#......#",
+              "#........#..........................................#......#",
+              "#........#..........................................#......#",
+              "#........#..........................................H......#",
+              "#........#..........F...............................H......#",
+              "#........#........########..........................H......#",
+              "#........#........########....##..........F....hh...H..ZZ..#",
+              "#........#........########.........##....###################",
+              "#........#........########...............###################",
+              "#........#....F...########...............###################",
+              "#........P...#############...............###################",
+              "#........P...#############...............###################",
+              "#........P..##############...............###################",
+              "#AB...p..PFp##############...............###################",
+              "##########################xxxxxxxxxxxxxxx###################"]
+          },
+          {
+            name: 'Abismo', concept: 'Confiança: um sustenta, o outro arrisca',
+            tip: 'Fase difícil! No vão, um pula e <b>segura na argola</b> (<kbd>S</kbd> / <kbd>↓</kbd> no ar). O outro pula e <b>balança</b> até o outro lado. Quem chegou <b>segura e puxa</b> (<kbd>F</kbd> / <kbd>0</kbd>) enquanto o da argola solta. Depois: muro alto, pilares sobre espinhos e mais uma argola.',
+            map: [
+              "############################################################",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..................................................G.......#",
+              "#..........................................................#",
+              "#..........................................................#",
+              "#..........G....................##...........F.............#",
+              "#....................#####......##......##..######......ZZ.#",
+              "#....................#####..##..##..##..##..######.....#####",
+              "#.A.B................#####..##..##..##..##..######.....#####",
+              "#########........F...#####..##..##..##..##..######.....#####",
+              "#########......###########..##..##..##..##..######.....#####",
+              "#########......###########..##..##..##..##..######.....#####",
+              "#########......###########..##..##..##..##..######.....#####",
+              "#########xxxxxx###########xx##xx##xx##xx##xx######xxxxx#####"]
+          },
+          {
+            name: 'Tudo junto', concept: 'Coordenação e decisão conjunta sob pressão',
+            tip: 'Fase difícil! Porta roxa em revezamento, muro alto com pézinho e puxão (<kbd>F</kbd> / <kbd>0</kbd>), vão com argola, pilares sobre espinhos e, no fim, a placa rosa que só abre com os dois em cima.',
+            map: [
+              "############################################################",
+              "#......#............................................#......#",
+              "#......#............................................#......#",
+              "#......#............................................#......#",
+              "#......#............................................#......#",
+              "#......#............................................#......#",
+              "#......#............................................H......#",
+              "#......#............................................H......#",
+              "#......#.............G..............................H......#",
+              "#......#..............................##.......F.hh.H..ZZ..#",
+              "#......#..............................##......##############",
+              "#......#..........................##..##..##..##############",
+              "#......P......######........F.....##..##..##..##############",
+              "#......P......######.....#######..##..##..##..##############",
+              "#......P......######.....#######..##..##..##..##############",
+              "#AB..p.P.p.F..######.....#######..##..##..##..##############",
+              "####################xxxxx#######xx##xx##xx##xx##############"]
           }
         ]
       };
@@ -1078,6 +1167,8 @@
       let lvl = 0, grid = [], plates = [], gems = [], rings = [], flags = [], goals = [], exits = {}, spawns = {}, players = [], pressed = {}, latched = false, solid = [], dyn = [];
       let rope = { len: ROPE_L, taut: false, pulling: false }, checkpoint = null;
       let levelTime = 0, stats = null, results = [], particles = [], tick = 0, toast = null, atExit = { A: false, B: false };
+      // contagem silenciosa (Espaço): 3, 2, 1, GO! em cima da cabeça dos dois
+      const CD_STEP = 45, CD_TOTAL = CD_STEP * 4; let countdown = 0;
       const keys = {};
       const ROPE = () => gameMode === 'corda';
       const theme = () => THEMES[themeIdx].id;
@@ -1304,8 +1395,9 @@
       let terrain = null;
       function isRock(c, r) { if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return true; return grid[r][c] === '#'; }
       function renderTerrain() {
-        if (!terrain) { terrain = document.createElement('canvas'); terrain.width = CW; terrain.height = CH; }
-        const g = terrain.getContext('2d'); g.clearRect(0, 0, CW, CH);
+        if (!terrain) terrain = document.createElement('canvas');
+        if (terrain.width !== COLS * T) { terrain.width = COLS * T; terrain.height = CH; }
+        const g = terrain.getContext('2d'); g.clearRect(0, 0, terrain.width, terrain.height);
         const id = theme(), P = TP[id];
         for (let r = 0; r < ROWS; r++)for (let c = 0; c < COLS; c++) {
           const t = grid[r][c];
@@ -1348,6 +1440,7 @@
       function mkPlayer(id, pos) { const s = pos || spawns[id]; return { id, x: s.x, y: s.y, w: 22, h: 28, vx: 0, vy: 0, prevY: s.y, onGround: false, face: id === 'A' ? 1 : -1, carrier: null, lastDx: 0, flash: 0, anchor: null, stamina: STAM, tired: false, landT: 0 }; }
       function loadLevel(i) {
         lvl = i; const L = LEVELS[gameMode][i];
+        COLS = L.map[0].length;
         grid = L.map.map(r => r.split('')); plates = []; gems = []; rings = []; flags = []; goals = []; spawns = {}; exits = {}; dyn = [];
         for (let r = 0; r < ROWS; r++)for (let c = 0; c < COLS; c++) {
           const ch = grid[r][c];
@@ -1357,24 +1450,25 @@
           else if (ch === 'F') { flags.push({ c, r, on: false }); grid[r][c] = '.'; }
           else if (ch === 'Z') { goals.push({ c, r }); grid[r][c] = '.'; }
           else {
-            if ('pqrsh'.includes(ch)) plates.push({ c, r, ch });
+            if ('pqrshtu'.includes(ch)) plates.push({ c, r, ch });
             if (ch === 'X') exits.A = { c, r }; if (ch === 'Y') exits.B = { c, r };
             if (ch !== '.' && ch !== '#' && ch !== 'x') dyn.push({ c, r, ch });
           }
         }
         players = [mkPlayer('A'), mkPlayer('B')];
         latched = false; pressed = {}; rope = { len: ROPE_L, taut: false, pulling: false }; checkpoint = null;
-        solid = grid.map(row => row.map(() => false)); computeSolid(true); renderTerrain();
-        levelTime = 0; stats = { deaths: { A: 0, B: 0 }, gems: 0, resets: 0 }; particles = []; toast = null; atExit = { A: false, B: false };
+        solid = grid.map(row => row.map(() => false)); computeSolid(true); renderTerrain(); resetRope();
+        levelTime = 0; stats = { deaths: { A: 0, B: 0 }, gems: 0, resets: 0 }; particles = []; toast = null; atExit = { A: false, B: false }; camX = camTarget(); countdown = 0;
       }
+      function camTarget() { if (!players.length) return 0; const m = (ctr(players[0]).x + ctr(players[1]).x) / 2; return Math.max(0, Math.min(COLS * T - CW, m - CW / 2)); }
       function respawnAll() {
         if (checkpoint) { players = [mkPlayer('A', { x: checkpoint.x - 22, y: checkpoint.y }), mkPlayer('B', { x: checkpoint.x, y: checkpoint.y })]; }
         else players = [mkPlayer('A'), mkPlayer('B')];
-        players.forEach(p => p.flash = 45); rope.len = ROPE_L;
+        players.forEach(p => p.flash = 45); rope.len = ROPE_L; resetRope(); camX = camTarget();
       }
       function restartLevel() {
-        checkpoint = null; flags.forEach(f => f.on = false); players = [mkPlayer('A'), mkPlayer('B')]; latched = false; pressed = {}; computeSolid(true);
-        rope.len = ROPE_L; gems.forEach(g => g.got = false); stats.gems = 0; stats.resets++; say('Fase reiniciada');
+        checkpoint = null; flags.forEach(f => f.on = false); players = [mkPlayer('A'), mkPlayer('B')]; camX = camTarget(); latched = false; pressed = {}; computeSolid(true);
+        rope.len = ROPE_L; resetRope(); gems.forEach(g => g.got = false); stats.gems = 0; stats.resets++; say('Fase reiniciada');
       }
 
       /* ================= MUNDO / FÍSICA ================= */
@@ -1402,23 +1496,39 @@
         const c0 = Math.floor(x / T), c1 = Math.floor((x + w - 0.01) / T), r0 = Math.floor(y / T), r1 = Math.floor((y + h - 0.01) / T);
         for (let r = r0; r <= r1; r++)for (let c = c0; c <= c1; c++)if (solidAt(c, r)) return true; return false;
       }
+      // movimentos em passos de no máximo 8px: nunca atravessa nem fica preso dentro de uma parede
       function moveX(p, dx, step) {
-        if (!dx) return; p.x += dx;
+        while (dx) { const s = Math.max(-8, Math.min(8, dx)); dx -= s; if (!moveX1(p, s, step)) return; }
+      }
+      function moveX1(p, dx, step) {
+        p.x += dx;
         if (hits(p.x, p.y, p.w, p.h)) {
-          if (step && ROPE()) { for (let s = 2; s <= 18; s += 2) { if (!hits(p.x, p.y - s, p.w, p.h)) { p.y -= s; return; } } }
+          if (step && ROPE()) { for (let s = 2; s <= 26; s += 2) { if (!hits(p.x, p.y - s, p.w, p.h)) { p.y -= s; return true; } } }
           if (dx > 0) p.x = Math.floor((p.x + p.w - 0.01) / T) * T - p.w; else p.x = (Math.floor(p.x / T) + 1) * T;
-          p.vx = 0;
+          p.vx = 0; return false;
         }
+        return true;
       }
       function moveY(p, dy) {
-        if (!dy) return; p.y += dy;
-        if (hits(p.x, p.y, p.w, p.h)) { if (dy > 0) { p.y = Math.floor((p.y + p.h - 0.01) / T) * T - p.h; p.onGround = true; } else p.y = (Math.floor(p.y / T) + 1) * T; p.vy = 0; }
+        while (dy) { const s = Math.max(-8, Math.min(8, dy)); dy -= s; if (!moveY1(p, s)) return; }
+      }
+      function moveY1(p, dy) {
+        p.y += dy;
+        if (hits(p.x, p.y, p.w, p.h)) { if (dy > 0) { p.y = Math.floor((p.y + p.h - 0.01) / T) * T - p.h; p.onGround = true; } else p.y = (Math.floor(p.y / T) + 1) * T; p.vy = 0; return false; }
+        return true;
+      }
+      // segurança: se por algum motivo alguém ficar dentro de um bloco, empurra para o espaço livre mais perto
+      function unstick(p) {
+        if (!hits(p.x, p.y, p.w, p.h)) return;
+        for (let r = 2; r <= 64; r += 2) for (const [dx, dy] of [[0, -r], [-r, 0], [r, 0], [0, r], [-r, -r], [r, -r]])
+          if (!hits(p.x + dx, p.y + dy, p.w, p.h)) { p.x += dx; p.y += dy; p.vx = 0; p.vy = 0; return; }
       }
       const ctr = p => ({ x: p.x + p.w / 2, y: p.y + p.h / 2 });
       function nearRing(p) { const c = ctr(p); return rings.find(r => Math.hypot(c.x - r.x, c.y - r.y) < GRAB_R); }
       function touchWall(p) { for (const d of [p.face, -p.face]) if (hits(p.x + d * 1.5, p.y + 3, p.w, p.h - 8)) return d; return 0; }
-      function input(id) { return id === 'A' ? { l: keys.KeyA, r: keys.KeyD, u: keys.KeyW, g: keys.KeyS } : { l: keys.ArrowLeft, r: keys.ArrowRight, u: keys.ArrowUp, g: keys.ArrowDown }; }
+      function input(id) { return id === 'A' ? { l: keys.KeyA, r: keys.KeyD, u: keys.KeyW, g: keys.KeyS, p: keys.KeyF } : { l: keys.ArrowLeft, r: keys.ArrowRight, u: keys.ArrowUp, g: keys.ArrowDown, p: keys.Numpad0 || keys.Digit0 }; }
       function updatePlayer(p, inp) {
+        unstick(p);
         p.prevY = p.y; const x0 = p.x, wasG = p.onGround, vy0 = p.vy;
         if (p.carrier) moveX(p, p.carrier.lastDx, false);
         const dir = (inp.r ? 1 : 0) - (inp.l ? 1 : 0); if (dir) p.face = dir;
@@ -1429,25 +1539,43 @@
           if (!p.onGround && p.vy >= 0 && hits(p.x, p.y + 1, p.w, p.h)) p.onGround = true;
         } else {
           let anchor = null;
-          if (inp.g) {
+          // puxar (F / 0) no chão também prende quem puxa
+          if (inp.g || inp.p) {
             if (p.onGround) anchor = 'ground';
-            else if (!p.tired && p.stamina > 0) {
+            else if (inp.g && !p.tired && p.stamina > 0) {
               if (p.anchor === 'ring' || p.anchor === 'wall') anchor = p.anchor;
               else if (nearRing(p)) anchor = 'ring';
               else if (touchWall(p)) anchor = 'wall';
             }
           }
-          if (anchor && anchor !== p.anchor && anchor !== 'ground') burst(p.x + p.w / 2, p.y + 4, '#ffffff', 6);
+          if (anchor && anchor !== p.anchor && anchor !== 'ground') {
+            burst(p.x + p.w / 2, p.y + 4, '#ffffff', 6);
+            if (anchor === 'ring') { const rg = nearRing(p); const nx = rg.x - p.w / 2, ny = rg.y + 18 - p.h / 2; if (!hits(nx, ny, p.w, p.h)) { p.x = nx; p.y = ny; } }
+          }
           p.anchor = anchor;
           if (anchor === 'ring' || anchor === 'wall') {
-            p.vx = 0; p.vy = 0; p.onGround = false; p.stamina -= 1;
+            p.vx = 0; p.vy = 0; p.onGround = false; p.stamina -= anchor === 'wall' ? 1.6 : 1;
             if (p.stamina <= 0) { p.anchor = null; p.tired = true; say((p.id === 'A' ? 'J1' : 'J2') + ' cansou e soltou!'); }
           } else {
             if (p.onGround) { p.stamina = Math.min(STAM, p.stamina + 5); p.tired = false; }
             if (anchor === 'ground') p.vx = 0;
             else if (p.onGround) { p.vx = dir ? dir * 3.4 : p.vx * 0.7; if (Math.abs(p.vx) < 0.05) p.vx = 0; }
-            else { p.vx += dir * 0.3; p.vx *= 0.996; }
-            const sp = Math.hypot(p.vx, p.vy); if (sp > 15) { p.vx *= 15 / sp; p.vy *= 15 / sp; }
+            else {
+              const o = players[p.id === 'A' ? 1 : 0];
+              const hanging = rope.taut && (o.anchor || o.onGround);
+              if (hanging) {
+                // balanço: só empurra ao longo do arco (tangente), nunca para longe da corda
+                const cp = ctr(p), co = ctr(o); let nx = cp.x - co.x, ny = cp.y - co.y; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
+                let tx = -ny, ty = nx; if (tx * dir < 0) { tx = -tx; ty = -ty; }
+                if (dir) { p.vx += tx * SWING_PUMP; p.vy += ty * SWING_PUMP; }
+                p.vx *= 0.997;
+              } else {
+                // controle no ar limitado: mesma distância de pulo do modo Clássico
+                if (dir) { if (p.vx * dir < AIR_MAX) p.vx = Math.min(AIR_MAX, p.vx * dir + 0.45) * dir; else p.vx *= 0.985; }
+                else p.vx *= Math.abs(p.vx) > AIR_MAX ? 0.985 : 0.85;
+              }
+            }
+            const sp = Math.hypot(p.vx, p.vy); if (sp > SWING_MAX) { p.vx *= SWING_MAX / sp; p.vy *= SWING_MAX / sp; }
             if (inp.u && p.onGround && anchor !== 'ground') p.vy = -12;
             p.vy = Math.min(p.vy + 0.6, 14);
             moveX(p, p.vx, true);
@@ -1460,14 +1588,30 @@
         if (p.landT > 0) p.landT--;
         p.lastDx = p.x - x0; p.carrier = null; if (p.flash > 0) p.flash--;
       }
+      // quem está preso (P) recolhe a corda e traz o parceiro solto (H) até ele.
+      // Se uma parede está no caminho, o puxado sobe por ela; se há teto, vai de lado.
+      function reel(P, H) {
+        const cp = ctr(P), ch = ctr(H), dx = cp.x - ch.x, dy = cp.y - ch.y, d = Math.hypot(dx, dy);
+        if (d < 30) return d;
+        const SP = 4.5; let mx = dx / d * SP, my = dy / d * SP;
+        if (Math.abs(mx) > 0.3 && hits(H.x + Math.sign(mx) * 2, H.y, H.w, H.h)) { mx = 0; my = -SP; }
+        if (my < 0 && hits(H.x, H.y - 2, H.w, H.h)) { my = 0; mx = Math.sign(dx || 1) * SP; }
+        moveX(H, mx, true); moveY(H, my);
+        H.vx = 0; H.vy = -0.6; H.anchor = null;
+        return Math.hypot(ctr(P).x - ctr(H).x, ctr(P).y - ctr(H).y);
+      }
       function ropeStep(iA, iB) {
-        const [A, B] = players, ca = ctr(A), cb = ctr(B);
-        const dx = cb.x - ca.x, dy = cb.y - ca.y, d = Math.hypot(dx, dy) || 0.001;
-        const anc = p => !!p.anchor, air = p => !p.onGround && !p.anchor;
-        const pull = (iA.u && (anc(A) || (air(A) && anc(B)))) || (iB.u && (anc(B) || (air(B) && anc(A))));
+        const [A, B] = players;
+        let pair = null;
+        if (iA.p && A.anchor && !B.anchor) pair = [A, B];
+        else if (iB.p && B.anchor && !A.anchor) pair = [B, A];
         rope.pulling = false;
-        if (pull && d >= rope.len - 10) { rope.len = Math.max(36, Math.min(rope.len, d) - 3); rope.pulling = true; }
-        else if (!pull && d < rope.len - 8) rope.len = Math.min(ROPE_L, rope.len + 4);
+        if (pair) { const nd = reel(pair[0], pair[1]); rope.len = Math.max(24, Math.min(rope.len, nd)); rope.pulling = true; }
+        const ca = ctr(A), cb = ctr(B);
+        const dx = cb.x - ca.x, dy = cb.y - ca.y, d = Math.hypot(dx, dy) || 0.001;
+        // a corda volta ao tamanho normal quando há folga ou quando os dois estão apoiados (ninguém pendurado)
+        const apoiado = p => p.onGround || p.anchor;
+        if (!pair && (d < rope.len - 8 || (apoiado(A) && apoiado(B)))) rope.len = Math.min(ROPE_L, rope.len + 4);
         if (d <= rope.len) { rope.taut = false; return; }
         rope.taut = true;
         const wt = p => p.anchor ? 0 : (p.onGround ? 0.5 : 1);
@@ -1476,6 +1620,16 @@
         if (a) { moveX(A, nx * a, true); moveY(A, ny * a); }
         if (b) { moveX(B, -nx * b, true); moveY(B, -ny * b); }
         const rv = (B.vx - A.vx) * nx + (B.vy - A.vy) * ny;
+        // a corda dobra na beirada: quem está pendurado arrasta quem está em pé e não segurou
+        for (const [Gp, Hp] of [[A, B], [B, A]]) {
+          if (Gp.onGround && !Gp.anchor && !Hp.onGround && !Hp.anchor && ctr(Hp).y > ctr(Gp).y + 40) {
+            const ddx = ctr(Hp).x - ctr(Gp).x; let dr = Math.abs(ddx) > 4 ? Math.sign(ddx) : 0;
+            if (!dr) { const fr = Math.floor((Gp.y + Gp.h + 2) / T); dr = solidAt(Math.floor((Gp.x + Gp.w + 4) / T), fr) ? -1 : 1; }
+            Gp.vx += 0.35 * dr;
+            if (!dragWarn || tick - dragWarn > 240) { dragWarn = tick; say((Gp.id === 'A' ? 'J1' : 'J2') + ', segure (↓ ou S)! A corda está te arrastando!'); }
+          }
+        }
+        if (rv > 4.5 && ropeYank === 0) { ropeYank = 10; const m = ropePts[RN >> 1]; if (m) burst(m.x, m.y, '#f2c27b', 6); }
         if (rv > 0) { A.vx += nx * rv * wA / ws; A.vy += ny * rv * wA / ws; B.vx -= nx * rv * wB / ws; B.vy -= ny * rv * wB / ws; }
       }
       function standOn(p, o) {
@@ -1498,7 +1652,7 @@
       function die(p, why) {
         stats.deaths[p.id]++; burst(p.x + p.w / 2, p.y + p.h / 2, PC[p.id], 24);
         if (ROPE()) { respawnAll(); say(why + ' Os dois voltam juntos.'); return true; }
-        const s = spawns[p.id]; p.x = s.x; p.y = s.y; p.prevY = s.y; p.vy = 0; p.flash = 50; p.carrier = null; say(why); return true;
+        const s = checkpoint ? { x: checkpoint.x - 11 + (p.id === 'A' ? -12 : 12), y: checkpoint.y } : spawns[p.id]; p.x = s.x; p.y = s.y; p.prevY = s.y; p.vy = 0; p.vx = 0; p.flash = 50; p.carrier = null; say(why); return true;
       }
       function burst(x, y, col, n) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 1 + Math.random() * 3.5; particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1.5, life: 40 + Math.random() * 20, col }); } }
       function say(t) { toast = { text: t, until: tick + 170 }; }
@@ -1510,22 +1664,29 @@
         particles = particles.filter(q => q.life > 0);
         if (state !== 'play') return;
         levelTime += 1 / 60;
+        if (countdown > 0) countdown--;
         const [A, B] = players, iA = input('A'), iB = input('B');
         updatePlayer(A, iA); updatePlayer(B, iB);
-        if (ROPE()) ropeStep(iA, iB);
+        if (ROPE()) { ropeStep(iA, iB); unstick(A); unstick(B); }
+        if (!ROPE()) {
+          const MAXS = CW - 110, a = ctr(A), b = ctr(B), d = b.x - a.x;
+          if (Math.abs(d) > MAXS) { const ex = Math.abs(d) - MAXS, sg = Math.sign(d); if (B.lastDx * sg > 0 || A.lastDx * sg >= 0 && Math.abs(B.lastDx) >= Math.abs(A.lastDx)) moveX(B, -sg * ex, false); else moveX(A, sg * ex, false); }
+        }
         standOn(A, B); standOn(B, A);
+        if (ROPE()) simRope();
         computeSwitches(); computeSolid(false);
         for (const p of players) { if (lethal(p)) break; }
         for (const g of gems) {
           if (g.got) continue; const R = { x: g.c * T + 8, y: g.r * T + 8, w: 16, h: 16 }; const p = g.ch === 'c' ? players[0] : players[1];
           if (overlap(p, R)) { g.got = true; stats.gems++; burst(g.c * T + 16, g.r * T + 16, g.ch === 'c' ? '#7fb4ff' : '#ffb067', 14); }
         }
-        if (ROPE()) {
-          for (const f of flags) {
-            if (f.on) continue; if (players.some(p => { const c = ctr(p); return c.x > f.c * T - 4 && c.x < f.c * T + T + 4 && c.y > f.r * T - T && c.y < f.r * T + T; })) {
-              flags.forEach(q => q.on = false); f.on = true; checkpoint = { x: f.c * T + 16, y: f.r * T + T - 28 }; burst(f.c * T + 16, f.r * T, '#4ade80', 20); say('Ponto de controle salvo!');
-            }
+        for (const f of flags) {
+          if (f.on) continue; if (players.some(p => { const c = ctr(p); return c.x > f.c * T - 4 && c.x < f.c * T + T + 4 && c.y > f.r * T - T && c.y < f.r * T + T; })) {
+            flags.forEach(q => q.on = false); f.on = true; checkpoint = { x: f.c * T + 16, y: f.r * T + T - 28 }; burst(f.c * T + 16, f.r * T, '#4ade80', 20); say('Ponto de controle salvo!');
           }
+        }
+        camX += (camTarget() - camX) * 0.12;
+        if (ROPE()) {
           const inGoal = p => { const c = ctr(p); return p.onGround && goals.some(z => c.x > z.c * T && c.x < z.c * T + T && c.y > z.r * T && c.y < z.r * T + T); };
           atExit.A = inGoal(players[0]); atExit.B = inGoal(players[1]);
         } else {
@@ -1542,8 +1703,8 @@
         $('hMA').textContent = stats ? stats.deaths.A : 0; $('hMB').textContent = stats ? stats.deaths.B : 0;
         $('hModo').textContent = CONDS[cond];
         $('foot').innerHTML = ROPE()
-          ? '<kbd>W</kbd>/<kbd>↑</kbd> pular ou puxar · <kbd>S</kbd>/<kbd>↓</kbd> segurar · <kbd>R</kbd> reinicia · <kbd>Esc</kbd> pausa'
-          : '<kbd>R</kbd> reinicia a fase · <kbd>Esc</kbd> pausa · clique no jogo se o teclado não responder';
+          ? '<kbd>W</kbd>/<kbd>↑</kbd> pular · <kbd>S</kbd>/<kbd>↓</kbd> segurar · <kbd>F</kbd>/<kbd>0</kbd> puxar (preso) · <kbd>Espaço</kbd> contagem · <kbd>R</kbd> reinicia · <kbd>Esc</kbd> pausa'
+          : '<kbd>Espaço</kbd> contagem 3, 2, 1 · <kbd>R</kbd> reinicia a fase · <kbd>Esc</kbd> pausa · clique no jogo se o teclado não responder';
       }
 
       /* ================= DESENHO ================= */
@@ -1568,7 +1729,7 @@
           if (solid[r][c]) { ctx.fillStyle = col; ctx.fillRect(x, y, T, 12); ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(x, y + 9, T, 3); ctx.fillRect(x + T - 2, y, 2, 12); }
           else { ctx.strokeStyle = col; ctx.globalAlpha = .55; ctx.setLineDash([4, 4]); ctx.strokeRect(x + .5, y + .5, T - 1, 11); ctx.setLineDash([]); ctx.globalAlpha = 1; }
         }
-        else if ('pqrsh'.includes(t)) {
+        else if ('pqrshtu'.includes(t)) {
           const on = !!pressed[t], h = on ? 4 : 8;
           ctx.save(); if (on) { ctx.shadowColor = PCOL[t]; ctx.shadowBlur = 14; } ctx.fillStyle = PCOL[t]; rr(ctx, x + 3, y + T - h, T - 6, h, 2); ctx.fill(); ctx.restore();
           ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1; rr(ctx, x + 3, y + T - h, T - 6, h, 2); ctx.stroke();
@@ -1611,13 +1772,42 @@
         if (g.got) return; const x = g.c * T + 16, y = g.r * T + 16 + Math.sin(tick * 0.07 + g.c) * 3, col = g.ch === 'c' ? '#7fb4ff' : '#ffb067';
         ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 12; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y - 8); ctx.lineTo(x + 7, y); ctx.lineTo(x, y + 8); ctx.lineTo(x - 7, y); ctx.closePath(); ctx.fill(); ctx.restore();
       }
+      const RN = 16; let ropePts = [], ropeYank = 0, dragWarn = 0;
+      function ropeEnds() { const [A, B] = players; return [{ x: A.x + A.w / 2, y: A.y + A.h - 8 }, { x: B.x + B.w / 2, y: B.y + B.h - 8 }]; }
+      function resetRope() {
+        ropePts = []; if (!players.length) return; const [a, b] = ropeEnds();
+        for (let i = 0; i < RN; i++) { const t = i / (RN - 1), x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t + Math.sin(t * Math.PI) * 20; ropePts.push({ x, y, px: x, py: y }); }
+      }
+      function simRope() {
+        if (!players.length) return; if (ropePts.length !== RN) resetRope();
+        const [a, b] = ropeEnds(), d = Math.hypot(b.x - a.x, b.y - a.y), seg = Math.max(rope.len, d) / (RN - 1);
+        for (let i = 1; i < RN - 1; i++) { const q = ropePts[i], vx = (q.x - q.px) * 0.96, vy = (q.y - q.py) * 0.96; q.px = q.x; q.py = q.y; q.x += vx; q.y += vy + 0.5; }
+        const f = ropePts[0], l = ropePts[RN - 1]; f.x = a.x; f.y = a.y; l.x = b.x; l.y = b.y;
+        const taut = d >= rope.len * 0.96;
+        if (taut) for (let i = 1; i < RN - 1; i++) { const t = i / (RN - 1), q = ropePts[i]; q.x += (a.x + (b.x - a.x) * t - q.x) * 0.55; q.y += (a.y + (b.y - a.y) * t - q.y) * 0.55; }
+        for (let it = 0; it < 10; it++) {
+          for (let i = 0; i < RN - 1; i++) {
+            const p = ropePts[i], q = ropePts[i + 1]; let dx = q.x - p.x, dy = q.y - p.y, dd = Math.hypot(dx, dy) || 0.001;
+            if (dd > seg) { const k = (dd - seg) / dd; if (i === 0) { q.x -= dx * k; q.y -= dy * k; } else if (i === RN - 2) { p.x += dx * k; p.y += dy * k; } else { p.x += dx * k * 0.5; p.y += dy * k * 0.5; q.x -= dx * k * 0.5; q.y -= dy * k * 0.5; } }
+          }
+          if (!taut) for (let i = 1; i < RN - 1; i++) {
+            const q = ropePts[i], c = Math.floor(q.x / T), r = Math.floor(q.y / T);
+            if (solidAt(c, r) && !solidAt(c, r - 1)) { q.y = r * T - 1; q.py = q.y; }
+          }
+          f.x = a.x; f.y = a.y; l.x = b.x; l.y = b.y;
+        }
+        if (ropeYank > 0) ropeYank--;
+      }
       function drawRope() {
-        const [A, B] = players, a = { x: A.x + A.w / 2, y: A.y + A.h - 8 }, b = { x: B.x + B.w / 2, y: B.y + B.h - 8 };
-        const d = Math.hypot(b.x - a.x, b.y - a.y), sag = rope.taut ? 0 : Math.min(42, (rope.len - d) * 0.55);
-        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 + sag;
-        ctx.lineCap = 'round';
-        for (const [w, col] of [[5, '#6b4a26'], [2.6, rope.taut ? '#f2c27b' : '#d9a96a']]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx, my, b.x, b.y); ctx.stroke(); }
-        if (rope.pulling) { ctx.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 1; i < 4; i++) { const t = ((tick * 0.04) + i / 4) % 1; const x = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * mx + t * t * b.x, y = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * my + t * t * b.y; ctx.beginPath(); ctx.arc(x, y, 2, 0, 7); ctx.fill(); } }
+        if (ropePts.length !== RN) return;
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        const path = () => { ctx.beginPath(); ctx.moveTo(ropePts[0].x, ropePts[0].y); for (let i = 1; i < RN - 1; i++) { const p = ropePts[i], q = ropePts[i + 1]; ctx.quadraticCurveTo(p.x, p.y, (p.x + q.x) / 2, (p.y + q.y) / 2); } ctx.lineTo(ropePts[RN - 1].x, ropePts[RN - 1].y); };
+        const hot = ropeYank > 0;
+        path(); ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 7; ctx.stroke();
+        path(); ctx.strokeStyle = '#6b4a26'; ctx.lineWidth = 5; ctx.stroke();
+        path(); ctx.strokeStyle = hot ? '#fff1c9' : (rope.taut ? '#f2c27b' : '#d9a96a'); ctx.lineWidth = 2.6; ctx.stroke();
+        ctx.setLineDash([3, 5]); path(); ctx.strokeStyle = 'rgba(107,74,38,.55)'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+        if (rope.pulling) { ctx.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 1; i < 4; i++) { const k = Math.floor((((tick * 0.05) + i / 4) % 1) * (RN - 1)); const p = ropePts[k]; ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, 7); ctx.fill(); } }
       }
       function drawPlayer(p) {
         if (p.flash > 0 && Math.floor(tick / 5) % 2) return;
@@ -1640,20 +1830,44 @@
           }
         }
       }
+      // balão da contagem em cima da cabeça (acima da barra de força e das etiquetas)
+      function drawCountdown(p) {
+        const el = CD_TOTAL - countdown, i = Math.min(3, Math.floor(el / CD_STEP)), k = (el % CD_STEP) / CD_STEP;
+        const go = i === 3, text = go ? 'GO!' : String(3 - i);
+        const pop = k < 0.2 ? 0.6 + 2 * k + 0.4 * Math.sin(k / 0.2 * Math.PI) : 1;   // "salta" ao trocar de número
+        const fade = go && k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1;
+        const cx = p.x + p.w / 2, cy = p.y - 50;
+        ctx.save(); ctx.globalAlpha = fade; ctx.translate(cx, cy); ctx.scale(pop, pop);
+        const r = go ? 21 : 17, col = go ? '#22c55e' : PC[p.id];
+        ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, r + 3, 0, 7); ctx.fill();
+        ctx.shadowColor = 'transparent'; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+        tri(ctx, [-5, r + 1], [5, r + 1], [0, r + 8], '#ffffff');
+        ctx.fillStyle = '#fff'; ctx.font = '900 ' + (go ? 15 : 22) + 'px "Nunito","Trebuchet MS",system-ui';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 1); ctx.textBaseline = 'alphabetic';
+        ctx.restore();
+      }
       function draw() {
         ctx.drawImage(makeBg(theme()), 0, 0);
         fxBack(ctx);
+        ctx.save(); ctx.translate(-Math.round(camX), 0);
         if (terrain) ctx.drawImage(terrain, 0, 0);
         for (const d of dyn) drawDyn(d.c, d.r, d.ch);
         for (const f of flags) drawFlag(f);
         drawGoals();
-        for (const r of rings) drawRing(r);
         gems.forEach(drawGem);
-        fxFront(ctx);
         if (ROPE() && players.length) drawRope();
         players.forEach(drawPlayer);
+        if (countdown > 0) players.forEach(drawCountdown);
+        for (const r of rings) drawRing(r);
         for (const q of particles) { ctx.globalAlpha = Math.max(0, q.life / 60); ctx.fillStyle = q.col; ctx.fillRect(q.x - 2, q.y - 2, 4, 4); }
-        ctx.globalAlpha = 1;
+        ctx.globalAlpha = 1; ctx.restore();
+        fxFront(ctx);
+        if (state === 'play' && COLS * T > CW) {
+          const w = 180, x0 = CW - w - 16; ctx.fillStyle = 'rgba(15,20,45,.55)'; rr(ctx, x0, 14, w, 8, 4); ctx.fill();
+          for (const p of players) { ctx.fillStyle = PC[p.id]; ctx.beginPath(); ctx.arc(x0 + w * ctr(p).x / (COLS * T), 18, 5, 0, 7); ctx.fill(); }
+          if (goals.length || exits.A) { const gx = goals.length ? goals[0].c * T : exits.A.c * T; ctx.fillStyle = '#ffd23f'; ctx.fillRect(x0 + w * gx / (COLS * T) - 2, 10, 4, 16); }
+        }
         if (toast && tick < toast.until && state === 'play') {
           ctx.font = '800 16px "Nunito","Trebuchet MS",system-ui'; ctx.textAlign = 'center'; const w = ctx.measureText(toast.text).width + 34;
           ctx.fillStyle = 'rgba(20,26,58,.9)'; rr(ctx, CW / 2 - w / 2, 40, w, 36, 12); ctx.fill(); ctx.strokeStyle = '#8a9bff'; ctx.lineWidth = 2; ctx.stroke();
@@ -1669,13 +1883,13 @@
       function controlsHtml() {
         const r = ROPE();
         return `<div class="controls">
-   <div class="ctrl a"><b class="a">J1 · cachecol azul</b><span><kbd>A</kbd> <kbd>D</kbd> andar · <kbd>W</kbd> ${r ? 'pular / puxar' : 'pular'}${r ? ' · <kbd>S</kbd> segurar' : ''}</span><small>${r ? 'Segure no chão, na parede ou na argola' : 'Atravessa a água azul'}</small></div>
-   <div class="ctrl b"><b class="b">J2 · cachecol laranja</b><span><kbd>←</kbd> <kbd>→</kbd> andar · <kbd>↑</kbd> ${r ? 'pular / puxar' : 'pular'}${r ? ' · <kbd>↓</kbd> segurar' : ''}</span><small>${r ? 'Quem segura pode puxar o parceiro' : 'Atravessa a lava laranja'}</small></div>
+   <div class="ctrl a"><b class="a">J1 · cachecol azul</b><span><kbd>A</kbd> <kbd>D</kbd> andar · <kbd>W</kbd> pular${r ? ' · <kbd>S</kbd> segurar · <kbd>F</kbd> puxar' : ''}</span><small>${r ? 'Segure no chão, na parede ou na argola' : 'Atravessa a água azul'}</small></div>
+   <div class="ctrl b"><b class="b">J2 · cachecol laranja</b><span><kbd>←</kbd> <kbd>→</kbd> andar · <kbd>↑</kbd> pular${r ? ' · <kbd>↓</kbd> segurar · <kbd>0</kbd> puxar' : ''}</span><small>${r ? 'Só quem está preso puxa o parceiro' : 'Atravessa a lava laranja'}</small></div>
   </div>`;
       }
       function introControlsHtml() {
         const ropeMode = ROPE();
-        return `<div class="intro-controls"><div class="intro-player"><b>J1</b><kbd>A</kbd><kbd>D</kbd> mover <kbd>W</kbd> ${ropeMode ? 'pular/puxar' : 'pular'}${ropeMode ? ` <kbd>S</kbd> segurar` : ''}</div><div class="intro-player gray"><b>J2</b><kbd>←</kbd><kbd>→</kbd> mover <kbd>↑</kbd> ${ropeMode ? 'pular/puxar' : 'pular'}${ropeMode ? ` <kbd>↓</kbd> segurar` : ''}</div></div>`;
+        return `<div class="intro-controls"><div class="intro-player"><b>J1</b><kbd>A</kbd><kbd>D</kbd> mover <kbd>W</kbd> pular${ropeMode ? ` <kbd>S</kbd> segurar <kbd>F</kbd> puxar` : ''}</div><div class="intro-player gray"><b>J2</b><kbd>←</kbd><kbd>→</kbd> mover <kbd>↑</kbd> pular${ropeMode ? ` <kbd>↓</kbd> segurar <kbd>0</kbd> puxar` : ''}</div></div>`;
       }
       function previewBehind() { loadLevel(0); initFx(); hud(); }
       function logoMarkup(size = 'big') {
@@ -1693,7 +1907,7 @@
   <div class="home-actions"><button class="primary" id="homePlay">Jogar</button><button id="homeHow">Como jogar</button><button id="homeCredits">Créditos</button></div>`);
         ov.querySelector('.card').classList.add('home');
         $('homePlay').onclick = showSetup;
-        $('homeHow').onclick = () => { show(`<div class="eyebrow">GUIA DE JOGO</div><h2>Como jogar</h2><div class="how-content"><p>Joguem juntos no mesmo teclado. J1 usa <kbd>A</kbd><kbd>D</kbd> para andar e <kbd>W</kbd> para pular. J2 usa <kbd>←</kbd><kbd>→</kbd> para andar e <kbd>↑</kbd> para pular.</p><h3>Clássico</h3><p>Cada personagem tem seu caminho seguro. Ativem placas para abrir passagens e ajudem um ao outro a chegar às saídas.</p><h3>Corda</h3><p>Fiquem ligados pela corda: segurem com <kbd>S</kbd> ou <kbd>↓</kbd>, balancem com os comandos de andar e puxem com <kbd>W</kbd> ou <kbd>↑</kbd>. Coordenem quem segura e quem atravessa.</p><p>Use <kbd>R</kbd> para reiniciar a fase e <kbd>Esc</kbd> para pausar. A dupla vence quando os dois chegam.</p></div>${gameGuideHtml()}<div class="row"><button class="primary" id="backHome">Voltar</button></div>`); $('backHome').onclick = showMenu; };
+        $('homeHow').onclick = () => { show(`<div class="eyebrow">GUIA DE JOGO</div><h2>Como jogar</h2><div class="how-content"><p>Joguem juntos no mesmo teclado. J1 usa <kbd>A</kbd><kbd>D</kbd> para andar e <kbd>W</kbd> para pular. J2 usa <kbd>←</kbd><kbd>→</kbd> para andar e <kbd>↑</kbd> para pular.</p><h3>Clássico</h3><p>Cada personagem tem seu caminho seguro. Ativem placas para abrir passagens e ajudem um ao outro a chegar às saídas.</p><h3>Corda</h3><p>Fiquem ligados pela corda: segurem com <kbd>S</kbd> ou <kbd>↓</kbd>, balancem com os comandos de andar. Quem está preso (no chão, na parede ou na argola) puxa o parceiro com <kbd>F</kbd> (J1) ou <kbd>0</kbd> do teclado numérico (J2). Coordenem quem segura e quem atravessa.</p><p>Apertem <kbd>Espaço</kbd> para uma contagem 3, 2, 1, GO! em cima da cabeça de vocês: ótimo para combinar um pulo sem falar. Use <kbd>R</kbd> para reiniciar a fase e <kbd>Esc</kbd> para pausar. A dupla vence quando os dois chegam.</p></div>${gameGuideHtml()}<div class="row"><button class="primary" id="backHome">Voltar</button></div>`); $('backHome').onclick = showMenu; };
         $('homeCredits').onclick = () => { show(`<div class="eyebrow">CRÉDITOS</div>${logoMarkup()}<p>ColabSI · IHC e Colaboração<br>Rafael Martins · Márcio Antônio · Christian Netto · Álex Herivelton</p><div class="row"><button class="primary" id="backHome">Voltar</button></div>`); $('backHome').onclick = showMenu; };
       }
       function showSetup() {
@@ -1759,10 +1973,10 @@
           const i = +el.dataset.i, c = el.querySelector('canvas'), g = c.getContext('2d');
           g.drawImage(makeBg(THEMES[i].id), 0, 0, c.width, c.height);
           g.save(); g.scale(c.width / CW, c.height / CH);
-          const P = TP[THEMES[i].id], save = grid;
+          const P = TP[THEMES[i].id], save = grid, saveCols = COLS; COLS = 30;
           grid = []; for (let r = 0; r < ROWS; r++) { grid.push([]); for (let cc = 0; cc < COLS; cc++)grid[r].push(r >= 14 && !(cc > 11 && cc < 17 && r < 16) ? '#' : (r >= 10 && cc >= 21 && cc <= 26 ? '#' : '.')); }
           for (let r = 0; r < ROWS; r++)for (let cc = 0; cc < COLS; cc++)if (grid[r][cc] === '#') tileArt(g, cc, r, THEMES[i].id, P);
-          grid = save;
+          grid = save; COLS = saveCols;
           drawAnimal(g, pick.A, 140, 448, 2.4, { face: 1, scarf: PC.A, t: 0 }); drawAnimal(g, pick.B, 230, 448, 2.4, { face: -1, scarf: PC.B, t: 0 });
           g.restore();
           el.addEventListener('click', () => { themeIdx = i; markTheme(); });
@@ -1802,7 +2016,7 @@
         const h = loadHist(), d = new Date(), f = i => results[i] ? +results[i].tempo.toFixed(1) : '';
         h.push({
           n: h.length + 1, dupla: team || '—', jogo: gameMode, modo: cond, cenario: THEMES[themeIdx].name, a1: ANIMALS[pick.A].name, a2: ANIMALS[pick.B].name,
-          tempo: +tot.t.toFixed(1), quedas: tot.m, itens: tot.g, reinicios: tot.rs, f1: f(0), f2: f(1), f3: f(2), hora: d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+          tempo: +tot.t.toFixed(1), quedas: tot.m, itens: tot.g, reinicios: tot.rs, f1: f(0), f2: f(1), f3: f(2), f4: f(3), f5: f(4), hora: d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
         });
         saveHist(h);
         show(`<div class="eyebrow">Resultado · ${GAMES[gameMode].name} · ${CONDS[cond]}${team ? ' · ' + esc(team) : ''}</div><h2>Desafio concluído!</h2>
@@ -1832,8 +2046,8 @@
   <p class="sub">Os dados ficam salvos só neste navegador. Exporte antes de fechar.</p>
   <div class="row"><button class="primary" id="menu">Voltar ao menu</button><button id="csv">Baixar CSV</button><button id="copy">Copiar tabela</button><button id="clr">Limpar histórico</button></div>`, true);
         $('menu').onclick = showMenu;
-        const csv = () => ['rodada;dupla;jogo;condicao;cenario;animal_j1;animal_j2;tempo_total_s;quedas;itens;reinicios;fase1_s;fase2_s;fase3_s;hora']
-          .concat(h.map(r => [r.n, r.dupla, GAMES[r.jogo] ? GAMES[r.jogo].name : r.jogo, CONDS[r.modo] || r.modo, r.cenario, r.a1, r.a2, r.tempo, r.quedas, r.itens, r.reinicios, r.f1, r.f2, r.f3, r.hora].map(v => String(v).replace('.', ',').replace(/;/g, ',')).join(';'))).join('\n');
+        const csv = () => ['rodada;dupla;jogo;condicao;cenario;animal_j1;animal_j2;tempo_total_s;quedas;itens;reinicios;fase1_s;fase2_s;fase3_s;fase4_s;fase5_s;hora']
+          .concat(h.map(r => [r.n, r.dupla, GAMES[r.jogo] ? GAMES[r.jogo].name : r.jogo, CONDS[r.modo] || r.modo, r.cenario, r.a1, r.a2, r.tempo, r.quedas, r.itens, r.reinicios, r.f1, r.f2, r.f3, r.f4 ?? '', r.f5 ?? '', r.hora].map(v => String(v).replace('.', ',').replace(/;/g, ',')).join(';'))).join('\n');
         $('csv').onclick = () => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv()], { type: 'text/csv' })); a.download = 'conecta-dupla-rodadas.csv'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { } };
         $('copy').onclick = async () => { try { await navigator.clipboard.writeText(csv().replace(/;/g, '\t')); $('copy').textContent = 'Copiado ✓'; } catch (e) { $('copy').textContent = 'Não foi possível copiar'; } };
         let armed = false; $('clr').onclick = () => { if (!armed) { armed = true; $('clr').textContent = 'Clique de novo para apagar'; return; } saveHist([]); showHistory(); };
@@ -1862,7 +2076,10 @@
           if (m) { themeIdx = (themeIdx + m + THEMES.length) % THEMES.length; markTheme(); return; }
         }
         if (e.repeat) return;
-        if (state === 'play') { if (e.code === 'KeyR') restartLevel(); else if (e.code === 'Escape') pause(); }
+        if (state === 'play') {
+          if (e.code === 'KeyR') restartLevel(); else if (e.code === 'Escape') pause();
+          else if (e.code === 'Space' && countdown === 0) countdown = CD_TOTAL;
+        }
         else if (state === 'paused' && e.code === 'Escape') resume();
         else if (['intro', 'done', 'menu', 'chars', 'themes'].includes(state) && (e.code === 'Enter' || e.code === 'NumpadEnter')) { const b = ov.querySelector('.primary'); b && b.click(); }
       });
@@ -1874,6 +2091,7 @@
       showMenu(); requestAnimationFrame(frame);
 
       window.__cd = {
+        get camX() { return camX }, get COLS() { return COLS }, drawAnimal, draw, cv, PC,
         get stats() { return stats }, get toast() { return toast }, get state() { return state }, get players() { return players }, get rope() { return rope }, get lvl() { return lvl }, keys,
         setMode(m) { gameMode = m }, setTheme(i) { themeIdx = i; initFx(); if (grid.length) renderTerrain(); }, loadLevel, startLevel, showChars, showThemes, setPlay() { state = 'play'; hide(); }, step
       };

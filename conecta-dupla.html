@@ -1113,47 +1113,47 @@
           },
           {
             name: 'Abismo', concept: 'Confiança: um sustenta, o outro arrisca',
-            tip: 'Fase difícil! No vão, um pula e <b>segura na argola</b> (<kbd>S</kbd> / <kbd>↓</kbd> no ar). O outro pula e <b>balança</b> até o outro lado. Quem chegou <b>segura e puxa</b> (<kbd>F</kbd> / <kbd>0</kbd>) enquanto o da argola solta. Depois: muro alto, pilares sobre espinhos e mais uma argola.',
+            tip: 'Fase difícil! No primeiro vão, um pula e <b>segura na argola</b> (<kbd>S</kbd> / <kbd>↓</kbd> no ar), o outro balança até o outro lado e puxa (<kbd>F</kbd> / <kbd>0</kbd>) o da argola. Depois: muro alto (pézinho + puxão), pilares e o precipício. No <b>precipício</b> a parede da frente não deixa pular: um segura na beirada e o outro desce e <b>se agarra na parede</b> (<kbd>S</kbd> / <kbd>↓</kbd> encostado nela). Aí o de cima cai, faz o arco e <b>pega a argola</b>. Quem está na parede solta, <b>balança pelo buraco</b> e, do outro lado, puxa (<kbd>F</kbd> / <kbd>0</kbd>) o da argola.',
             map: [
               "############################################################",
-              "#..........................................................#",
-              "#..........................................................#",
-              "#..........................................................#",
-              "#..........................................................#",
-              "#..................................................G.......#",
-              "#..........................................................#",
-              "#..........................................................#",
-              "#..........G....................##...........F.............#",
-              "#....................#####......##......##..######......ZZ.#",
-              "#....................#####..##..##..##..##..######.....#####",
-              "#.A.B................#####..##..##..##..##..######.....#####",
-              "#########........F...#####..##..##..##..##..######.....#####",
-              "#########......###########..##..##..##..##..######.....#####",
-              "#########......###########..##..##..##..##..######.....#####",
-              "#########......###########..##..##..##..##..######.....#####",
-              "#########xxxxxx###########xx##xx##xx##xx##xx######xxxxx#####"]
+              "#............................................#.............#",
+              "#............................................#.............#",
+              "#............................................#.............#",
+              "#................................F...........#.............#",
+              "#...............................#####........#.............#",
+              "#...............................#####........#.............#",
+              "#...........................##..#####........#.............#",
+              "#..........G................##..#####........#.............#",
+              "#....................#####..##..#####....G...#.............#",
+              "#....................#####..##..#####........#.............#",
+              "#.A.B................#####..##..#####........#.............#",
+              "#########........F...#####..##..#####......................#",
+              "#########......###########..##..#####...........F.......ZZ.#",
+              "#########......###########..##..#####........###############",
+              "#########......###########..##..#####........###############",
+              "#########xxxxxx###########xx##xx#####xxxxxxxx###############"]
           },
           {
-            name: 'Tudo junto', concept: 'Coordenação e decisão conjunta sob pressão',
-            tip: 'Fase difícil! Porta roxa em revezamento, muro alto com pézinho e puxão (<kbd>F</kbd> / <kbd>0</kbd>), vão com argola, pilares sobre espinhos e, no fim, a placa rosa que só abre com os dois em cima.',
+            name: 'Tudo junto', concept: 'Coordenação, confiança e decisão conjunta sob pressão',
+            tip: 'A fase mais difícil! Nos <b>túneis</b> o teto é baixo e não dá para pular o buraco: um fica na placa enquanto o outro atravessa a ponte e segura a placa do outro lado (a corda mal alcança, então quem está na placa pode segurar firme com <kbd>S</kbd> / <kbd>↓</kbd>). Depois vêm <b>dois muros seguidos</b> (pézinho + puxão com <kbd>F</kbd> / <kbd>0</kbd>), o <b>precipício</b> (um se agarra na parede, o outro pega a argola, quem está na parede balança pelo buraco e puxa o parceiro), a placa rosa dos dois e mais um túnel.',
             map: [
               "############################################################",
-              "#......#............................................#......#",
-              "#......#............................................#......#",
-              "#......#............................................#......#",
-              "#......#............................................#......#",
-              "#......#............................................#......#",
-              "#......#............................................H......#",
-              "#......#............................................H......#",
-              "#......#.............G..............................H......#",
-              "#......#..............................##.......F.hh.H..ZZ..#",
-              "#......#..............................##......##############",
-              "#......#..........................##..##..##..##############",
-              "#......P......######........F.....##..##..##..##############",
-              "#......P......######.....#######..##..##..##..##############",
-              "#......P......######.....#######..##..##..##..##############",
-              "#AB..p.P.p.F..######.....#######..##..##..##..##############",
-              "####################xxxxx#######xx##xx##xx##xx##############"]
+              "#..########.########..................#.......#.########...#",
+              "#..########.########..................#.......#.########...#",
+              "#..########.########..................#.......#.########...#",
+              "#..########.########......F...........#.......#.########...#",
+              "#..########.########.....#####........#.......#.########...#",
+              "#..########.########.....#####........#.......#.########...#",
+              "#..########.########.....#####........#.......#.########...#",
+              "#..########.########.....#####........#.......#.########...#",
+              "#..########.########..########....G...#.......#.########...#",
+              "#..########.########..########........#.......H.########...#",
+              "#.....................########........#.......H.########...#",
+              "#AB.r....r.F.s....s...########................H............#",
+              "#####RRRR#####SSSS############..........F.hh..H..t....t..ZZ#",
+              "#####....#####....############........############TTTT######",
+              "#####....#####....############........############....######",
+              "#####xxxx#####xxxx############xxxxxxxx############xxxx######"]
           }
         ]
       };
@@ -1437,7 +1437,7 @@
       function spikeArt(g, x, y) { g.fillStyle = '#3b3f52'; g.fillRect(x, y + T - 7, T, 7); for (let i = 0; i < 4; i++) { tri(g, [x + i * 8, y + T - 6], [x + i * 8 + 4, y + 9], [x + i * 8 + 8, y + T - 6], '#e9edf5', '#6b7590'); ell(g, x + i * 8 + 4, y + 11, 1.4, 1.4, 0, '#ff4d6d'); } }
 
       /* ================= CARREGAMENTO ================= */
-      function mkPlayer(id, pos) { const s = pos || spawns[id]; return { id, x: s.x, y: s.y, w: 22, h: 28, vx: 0, vy: 0, prevY: s.y, onGround: false, face: id === 'A' ? 1 : -1, carrier: null, lastDx: 0, flash: 0, anchor: null, stamina: STAM, tired: false, landT: 0 }; }
+      function mkPlayer(id, pos) { const s = pos || spawns[id]; return { id, x: s.x, y: s.y, w: 22, h: 28, vx: 0, vy: 0, prevY: s.y, onGround: false, face: id === 'A' ? 1 : -1, carrier: null, lastDx: 0, flash: 0, anchor: null, stamina: STAM, tired: false, landT: 0, reeled: 0 }; }
       function loadLevel(i) {
         lvl = i; const L = LEVELS[gameMode][i];
         COLS = L.map[0].length;
@@ -1533,7 +1533,7 @@
         if (p.carrier) moveX(p, p.carrier.lastDx, false);
         const dir = (inp.r ? 1 : 0) - (inp.l ? 1 : 0); if (dir) p.face = dir;
         if (!ROPE()) {
-          p.vx = dir * 3.4; if (inp.u && p.onGround) p.vy = -12;
+          p.vx = dir * 3.4; if (inp.u && p.onGround && !p.carrying) p.vy = -12;
           p.vy = Math.min(p.vy + 0.6, 14); moveX(p, p.vx, false);
           p.onGround = false; moveY(p, p.vy);
           if (!p.onGround && p.vy >= 0 && hits(p.x, p.y + 1, p.w, p.h)) p.onGround = true;
@@ -1542,7 +1542,8 @@
           // puxar (F / 0) no chão também prende quem puxa
           if (inp.g || inp.p) {
             if (p.onGround) anchor = 'ground';
-            else if (inp.g && !p.tired && p.stamina > 0) {
+            // enquanto está sendo puxado, não volta a agarrar a argola/parede (senão vira cabo de guerra)
+            else if (inp.g && !p.tired && p.stamina > 0 && !p.reeled) {
               if (p.anchor === 'ring' || p.anchor === 'wall') anchor = p.anchor;
               else if (nearRing(p)) anchor = 'ring';
               else if (touchWall(p)) anchor = 'wall';
@@ -1554,7 +1555,7 @@
           }
           p.anchor = anchor;
           if (anchor === 'ring' || anchor === 'wall') {
-            p.vx = 0; p.vy = 0; p.onGround = false; p.stamina -= anchor === 'wall' ? 1.6 : 1;
+            p.vx = 0; p.vy = 0; p.onGround = false; p.stamina -= anchor === 'wall' ? 1.2 : 1;
             if (p.stamina <= 0) { p.anchor = null; p.tired = true; say((p.id === 'A' ? 'J1' : 'J2') + ' cansou e soltou!'); }
           } else {
             if (p.onGround) { p.stamina = Math.min(STAM, p.stamina + 5); p.tired = false; }
@@ -1562,7 +1563,7 @@
             else if (p.onGround) { p.vx = dir ? dir * 3.4 : p.vx * 0.7; if (Math.abs(p.vx) < 0.05) p.vx = 0; }
             else {
               const o = players[p.id === 'A' ? 1 : 0];
-              const hanging = rope.taut && (o.anchor || o.onGround);
+              const hanging = rope.taut && !!o.anchor;   // só dá para balançar quando o parceiro está preso
               if (hanging) {
                 // balanço: só empurra ao longo do arco (tangente), nunca para longe da corda
                 const cp = ctr(p), co = ctr(o); let nx = cp.x - co.x, ny = cp.y - co.y; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
@@ -1576,9 +1577,10 @@
               }
             }
             const sp = Math.hypot(p.vx, p.vy); if (sp > SWING_MAX) { p.vx *= SWING_MAX / sp; p.vy *= SWING_MAX / sp; }
-            if (inp.u && p.onGround && anchor !== 'ground') p.vy = -12;
+            if (inp.u && p.onGround && anchor !== 'ground' && !p.carrying) p.vy = -12;
             p.vy = Math.min(p.vy + 0.6, 14);
-            moveX(p, p.vx, true);
+            // degrau automático: no chão sempre; no ar só balançando na corda (senão dava para subir muro de 4 sozinho)
+            moveX(p, p.vx, p.onGround || rope.taut);
             p.onGround = false; moveY(p, p.vy);
             if (!p.onGround && p.vy >= 0 && hits(p.x, p.y + 1, p.w, p.h)) p.onGround = true;
             if (anchor === 'ground' && !p.onGround) p.anchor = null;
@@ -1594,17 +1596,28 @@
         const cp = ctr(P), ch = ctr(H), dx = cp.x - ch.x, dy = cp.y - ch.y, d = Math.hypot(dx, dy);
         if (d < 30) return d;
         const SP = 4.5; let mx = dx / d * SP, my = dy / d * SP;
-        if (Math.abs(mx) > 0.3 && hits(H.x + Math.sign(mx) * 2, H.y, H.w, H.h)) { mx = 0; my = -SP; }
-        if (my < 0 && hits(H.x, H.y - 2, H.w, H.h)) { my = 0; mx = Math.sign(dx || 1) * SP; }
+        if (Math.abs(mx) > 0.3 && hits(H.x + Math.sign(mx) * 2, H.y, H.w, H.h)) { mx = 0; my = dy > 24 ? SP : -SP; }   // parede na frente: desce se quem puxa está mais embaixo (buraco), senão sobe
+        if (my !== 0 && hits(H.x, H.y + Math.sign(my) * 2, H.w, H.h)) { my = 0; mx = Math.sign(dx || 1) * SP; }
         moveX(H, mx, true); moveY(H, my);
-        H.vx = 0; H.vy = -0.6; H.anchor = null;
+        H.vx = 0; H.vy = -0.6; H.anchor = null; H.reeled = 12;
         return Math.hypot(ctr(P).x - ctr(H).x, ctr(P).y - ctr(H).y);
       }
+      const ROPE_GIVE = 1.2;   // px por quadro que a corda solta quando quem está preso para de puxar
       function ropeStep(iA, iB) {
         const [A, B] = players;
         let pair = null;
-        if (iA.p && A.anchor && !B.anchor) pair = [A, B];
-        else if (iB.p && B.anchor && !A.anchor) pair = [B, A];
+        // dá para puxar quem está solto OU quem está pendurado na argola/parede (ele é tirado de lá sem cair);
+        // só não dá para puxar quem está segurando firme no chão
+        const puxavel = p => p.anchor !== 'ground';
+        for (const p of players) if (p.reeled > 0) p.reeled--;
+        if (iA.p && A.anchor && puxavel(B)) pair = [A, B];
+        else if (iB.p && B.anchor && puxavel(A)) pair = [B, A];
+        // dica: alguém chegou do outro lado enquanto o parceiro ainda está na argola
+        if (!pair) for (const [G, R] of [[A, B], [B, A]]) {
+          if (R.anchor === 'ring' && G.onGround && ctr(G).x > ctr(R).x + 64 && (!ringHint || tick - ringHint > 300)) {
+            ringHint = tick; say((G.id === 'A' ? 'J1, segure F' : 'J2, segure 0') + ' para puxar! ' + (R.id === 'A' ? 'J1' : 'J2') + ', não solte a argola.');
+          }
+        }
         rope.pulling = false;
         if (pair) { const nd = reel(pair[0], pair[1]); rope.len = Math.max(24, Math.min(rope.len, nd)); rope.pulling = true; }
         const ca = ctr(A), cb = ctr(B);
@@ -1612,25 +1625,60 @@
         // a corda volta ao tamanho normal quando há folga ou quando os dois estão apoiados (ninguém pendurado)
         const apoiado = p => p.onGround || p.anchor;
         if (!pair && (d < rope.len - 8 || (apoiado(A) && apoiado(B)))) rope.len = Math.min(ROPE_L, rope.len + 4);
+        // preso mas sem puxar: a corda vai soltando devagar e o parceiro pendurado desce aos poucos
+        else if (!pair && (A.anchor || B.anchor)) rope.len = Math.min(ROPE_L, rope.len + ROPE_GIVE);
         if (d <= rope.len) { rope.taut = false; return; }
         rope.taut = true;
+        // ---- Caso especial: um está mais embaixo (pendurado ou no pé do muro) e o de cima está em pé, solto ----
+        //  · se o de cima ANDA para longe: levanta o parceiro bem devagar (faz muita força) e anda devagar;
+        //  · se o de cima fica parado: é arrastado devagar para a beirada, dando tempo de segurar (S/↓) ou puxar (F/0).
+        if (!pair) {
+          const low = (Hp, Gp) => !Hp.anchor && !Gp.anchor && Gp.onGround && ctr(Hp).y > ctr(Gp).y + 20;
+          const pr = low(A, B) ? [A, B, iB] : low(B, A) ? [B, A, iA] : null;
+          if (pr) { hangStep(pr[0], pr[1], pr[2]); return; }
+        }
         const wt = p => p.anchor ? 0 : (p.onGround ? 0.5 : 1);
         const wA = wt(A), wB = wt(B), ws = wA + wB; if (!ws) return;
         const nx = dx / d, ny = dy / d, ex = d - rope.len, a = ex * wA / ws, b = ex * wB / ws;
-        if (a) { moveX(A, nx * a, true); moveY(A, ny * a); }
-        if (b) { moveX(B, -nx * b, true); moveY(B, -ny * b); }
+        // sem "degrau automático" para quem está no ar: a corda não sobe ninguém pela parede
+        if (a) { moveX(A, nx * a, A.onGround); moveY(A, ny * a); }
+        if (b) { moveX(B, -nx * b, B.onGround); moveY(B, -ny * b); }
         const rv = (B.vx - A.vx) * nx + (B.vy - A.vy) * ny;
-        // a corda dobra na beirada: quem está pendurado arrasta quem está em pé e não segurou
-        for (const [Gp, Hp] of [[A, B], [B, A]]) {
-          if (Gp.onGround && !Gp.anchor && !Hp.onGround && !Hp.anchor && ctr(Hp).y > ctr(Gp).y + 40) {
-            const ddx = ctr(Hp).x - ctr(Gp).x; let dr = Math.abs(ddx) > 4 ? Math.sign(ddx) : 0;
-            if (!dr) { const fr = Math.floor((Gp.y + Gp.h + 2) / T); dr = solidAt(Math.floor((Gp.x + Gp.w + 4) / T), fr) ? -1 : 1; }
-            Gp.vx += 0.35 * dr;
-            if (!dragWarn || tick - dragWarn > 240) { dragWarn = tick; say((Gp.id === 'A' ? 'J1' : 'J2') + ', segure (↓ ou S)! A corda está te arrastando!'); }
-          }
-        }
         if (rv > 4.5 && ropeYank === 0) { ropeYank = 10; const m = ropePts[RN >> 1]; if (m) burst(m.x, m.y, '#f2c27b', 6); }
         if (rv > 0) { A.vx += nx * rv * wA / ws; A.vy += ny * rv * wA / ws; B.vx -= nx * rv * wB / ws; B.vy -= ny * rv * wB / ws; }
+      }
+      const LIFT_WALK = 0.7;   // px por quadro que dá para levantar o parceiro só andando (o puxão F/0 faz 4,5)
+      const DRAG_SLOW = 0.45;  // px por quadro que quem está em pé é arrastado para a beirada
+      // Hp = quem está embaixo, Gp = quem está em cima, em pé e sem segurar; gi = teclas de Gp
+      function hangStep(Hp, Gp, gi) {
+        const dirG = (gi.r ? 1 : 0) - (gi.l ? 1 : 0);
+        const away = dirG !== 0 && dirG === Math.sign(ctr(Gp).x - ctr(Hp).x || dirG);
+        const air = !Hp.onGround;
+        // limite de altura de quem está embaixo neste quadro (y menor = mais alto)
+        let lim = Math.min(Hp.prevY, Hp.y);
+        if (away) lim -= LIFT_WALK;            // sobe devagarinho
+        else if (air) lim += DRAG_SLOW;        // desce devagarinho enquanto arrasta o de cima
+        // a corda puxa quem está embaixo até o comprimento, respeitando o limite de subida
+        let ch = ctr(Hp), cg = ctr(Gp), dd = Math.hypot(cg.x - ch.x, cg.y - ch.y) || 0.001, ex = dd - rope.len;
+        if (ex > 0) {
+          moveX(Hp, (cg.x - ch.x) / dd * ex, false);
+          let my = (cg.y - ch.y) / dd * ex;
+          // encostado na parede, a corda dobra na quina e puxa para cima, rente à parede
+          if (away && hits(Hp.x + Math.sign(cg.x - ch.x), Hp.y, Hp.w, Hp.h)) my = Math.min(my, -ex);
+          if (Hp.y + my < lim) my = lim - Hp.y;
+          moveY(Hp, my);
+        }
+        if (air) { if (Hp.vy > 0) Hp.vy = 0; Hp.vx *= 0.9; }   // a corda segura: não acumula velocidade de queda
+        // o que sobrou de corda puxa quem está em cima, só de lado
+        ch = ctr(Hp); cg = ctr(Gp); dd = Math.hypot(cg.x - ch.x, cg.y - ch.y); ex = dd - rope.len;
+        let s = Math.sign(ch.x - cg.x);
+        if (Math.abs(ch.x - cg.x) < 4) { const fr = Math.floor((Gp.y + Gp.h + 2) / T); s = solidAt(Math.floor((Gp.x + Gp.w + 4) / T), fr) ? -1 : 1; }
+        if (away) { if (ex > 0) moveX(Gp, s * ex, false); }    // andando para longe: anda bem devagar
+        else if (air) {
+          moveX(Gp, s * Math.max(DRAG_SLOW, Math.min(ex, DRAG_SLOW)), false);
+          if (!dragWarn || tick - dragWarn > 200) { dragWarn = tick; say((Gp.id === 'A' ? 'J1, segure S ou puxe com F' : 'J2, segure ↓ ou puxe com 0') + '! A corda está te arrastando!'); }
+        }
+        if (Gp.vx * s < 0) Gp.vx = 0;
       }
       function standOn(p, o) {
         if (p.vy < 0 || p.anchor === 'ring' || p.anchor === 'wall') return;
@@ -1666,6 +1714,8 @@
         levelTime += 1 / 60;
         if (countdown > 0) countdown--;
         const [A, B] = players, iA = input('A'), iB = input('B');
+        // quem tem alguém em pé na cabeça não pode pular (marcado antes de atualizar, pois carrier é zerado no update)
+        A.carrying = B.carrier === A; B.carrying = A.carrier === B;
         updatePlayer(A, iA); updatePlayer(B, iB);
         if (ROPE()) { ropeStep(iA, iB); unstick(A); unstick(B); }
         if (!ROPE()) {
@@ -1772,7 +1822,7 @@
         if (g.got) return; const x = g.c * T + 16, y = g.r * T + 16 + Math.sin(tick * 0.07 + g.c) * 3, col = g.ch === 'c' ? '#7fb4ff' : '#ffb067';
         ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 12; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y - 8); ctx.lineTo(x + 7, y); ctx.lineTo(x, y + 8); ctx.lineTo(x - 7, y); ctx.closePath(); ctx.fill(); ctx.restore();
       }
-      const RN = 16; let ropePts = [], ropeYank = 0, dragWarn = 0;
+      const RN = 16; let ropePts = [], ropeYank = 0, dragWarn = 0, ringHint = 0;
       function ropeEnds() { const [A, B] = players; return [{ x: A.x + A.w / 2, y: A.y + A.h - 8 }, { x: B.x + B.w / 2, y: B.y + B.h - 8 }]; }
       function resetRope() {
         ropePts = []; if (!players.length) return; const [a, b] = ropeEnds();
@@ -1907,7 +1957,7 @@
   <div class="home-actions"><button class="primary" id="homePlay">Jogar</button><button id="homeHow">Como jogar</button><button id="homeCredits">Créditos</button></div>`);
         ov.querySelector('.card').classList.add('home');
         $('homePlay').onclick = showSetup;
-        $('homeHow').onclick = () => { show(`<div class="eyebrow">GUIA DE JOGO</div><h2>Como jogar</h2><div class="how-content"><p>Joguem juntos no mesmo teclado. J1 usa <kbd>A</kbd><kbd>D</kbd> para andar e <kbd>W</kbd> para pular. J2 usa <kbd>←</kbd><kbd>→</kbd> para andar e <kbd>↑</kbd> para pular.</p><h3>Clássico</h3><p>Cada personagem tem seu caminho seguro. Ativem placas para abrir passagens e ajudem um ao outro a chegar às saídas.</p><h3>Corda</h3><p>Fiquem ligados pela corda: segurem com <kbd>S</kbd> ou <kbd>↓</kbd>, balancem com os comandos de andar. Quem está preso (no chão, na parede ou na argola) puxa o parceiro com <kbd>F</kbd> (J1) ou <kbd>0</kbd> do teclado numérico (J2). Coordenem quem segura e quem atravessa.</p><p>Apertem <kbd>Espaço</kbd> para uma contagem 3, 2, 1, GO! em cima da cabeça de vocês: ótimo para combinar um pulo sem falar. Use <kbd>R</kbd> para reiniciar a fase e <kbd>Esc</kbd> para pausar. A dupla vence quando os dois chegam.</p></div>${gameGuideHtml()}<div class="row"><button class="primary" id="backHome">Voltar</button></div>`); $('backHome').onclick = showMenu; };
+        $('homeHow').onclick = () => { show(`<div class="eyebrow">GUIA DE JOGO</div><h2>Como jogar</h2><div class="how-content"><p>Joguem juntos no mesmo teclado. J1 usa <kbd>A</kbd><kbd>D</kbd> para andar e <kbd>W</kbd> para pular. J2 usa <kbd>←</kbd><kbd>→</kbd> para andar e <kbd>↑</kbd> para pular.</p><h3>Clássico</h3><p>Cada personagem tem seu caminho seguro. Ativem placas para abrir passagens e ajudem um ao outro a chegar às saídas.</p><h3>Corda</h3><p>Fiquem ligados pela corda: segurem com <kbd>S</kbd> ou <kbd>↓</kbd>, balancem com os comandos de andar. Quem está na argola não precisa soltar: o parceiro puxa e ele sai de lá. Quem está preso (no chão, na parede ou na argola) puxa o parceiro com <kbd>F</kbd> (J1) ou <kbd>0</kbd> do teclado numérico (J2). Coordenem quem segura e quem atravessa.</p><p>Apertem <kbd>Espaço</kbd> para uma contagem 3, 2, 1, GO! em cima da cabeça de vocês: ótimo para combinar um pulo sem falar. Use <kbd>R</kbd> para reiniciar a fase e <kbd>Esc</kbd> para pausar. A dupla vence quando os dois chegam.</p></div>${gameGuideHtml()}<div class="row"><button class="primary" id="backHome">Voltar</button></div>`); $('backHome').onclick = showMenu; };
         $('homeCredits').onclick = () => { show(`<div class="eyebrow">CRÉDITOS</div>${logoMarkup()}<p>ColabSI · IHC e Colaboração<br>Rafael Martins · Márcio Antônio · Christian Netto · Álex Herivelton</p><div class="row"><button class="primary" id="backHome">Voltar</button></div>`); $('backHome').onclick = showMenu; };
       }
       function showSetup() {
@@ -2031,6 +2081,85 @@
   <div class="row"><button class="primary" id="again">Nova rodada</button><button id="hist">Histórico das rodadas</button></div>`);
         $('again').onclick = showMenu; $('hist').onclick = () => showHistory();
       }
+      /* ===== PDF do histórico (gerado aqui mesmo, sem internet nem bibliotecas) ===== */
+      // texto -> bytes WinAnsi (acentos do português funcionam; o resto vira '?')
+      function pdfStr(s) {
+        const map = { '—': 151, '–': 150, '…': 133, '“': 147, '”': 148, '‘': 145, '’': 146, '•': 149 };
+        let o = '';
+        for (const ch of String(s)) {
+          let c = map[ch] || ch.charCodeAt(0); if (c > 255) c = 63;
+          const b = String.fromCharCode(c); o += (b === '(' || b === ')' || b === '\\') ? '\\' + b : b;
+        }
+        return '(' + o + ')';
+      }
+      function historyPdf(h) {
+        const W = 842, Hh = 595, M = 36;                       // A4 deitado, margem de 0,5"
+        const pages = []; let ops = [], y = 0;
+        const num = v => (v === '' || v == null) ? '—' : String(v).replace('.', ',');
+        const fit = (s, w, size) => { s = String(s); const max = Math.floor(w / (size * 0.52)); return s.length > max ? s.slice(0, Math.max(1, max - 1)) + '…' : s; };
+        const text = (x, yy, s, size, bold, rgb) => ops.push(`${(rgb || [0.13, 0.16, 0.27]).join(' ')} rg BT /${bold ? 'F2' : 'F1'} ${size} Tf ${x.toFixed(1)} ${yy.toFixed(1)} Td ${pdfStr(s)} Tj ET`);
+        const rect = (x, yy, w, hh, rgb) => ops.push(`${rgb.join(' ')} rg ${x} ${yy.toFixed(1)} ${w} ${hh} re f`);
+        const newPage = () => { if (ops.length) pages.push(ops); ops = []; y = Hh - M; };
+        // tabela com cabeçalho repetido a cada página
+        function table(cols, rows) {
+          const RH = 15, size = 8, totalW = cols.reduce((s, c) => s + c.w, 0);
+          const head = () => {
+            rect(M, y - RH, totalW, RH, [0.22, 0.47, 0.93]);
+            let x = M; for (const c of cols) { text(x + 4, y - RH + 4.5, fit(c.t, c.w - 6, size), size, true, [1, 1, 1]); x += c.w; }
+            y -= RH;
+          };
+          head();
+          rows.forEach((r, i) => {
+            if (y - RH < M + 18) { newPage(); head(); }
+            if (i % 2) rect(M, y - RH, totalW, RH, [0.93, 0.95, 0.99]);
+            let x = M; cols.forEach((c, k) => { text(x + 4, y - RH + 4.5, fit(r[k], c.w - 6, size), size, false); x += c.w; });
+            y -= RH;
+          });
+          y -= 16;
+        }
+        newPage();
+        const d = new Date();
+        text(M, y - 18, 'Conecta Dupla (RMCA) — Histórico das rodadas', 18, true); y -= 34;
+        text(M, y - 10, `Gerado em ${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} · ${h.length} rodada${h.length === 1 ? '' : 's'} · ColabSI — IHC e Colaboração`, 10, false, [0.38, 0.42, 0.55]); y -= 30;
+        if (!h.length) { text(M, y - 12, 'Nenhuma rodada registrada ainda.', 12, false); }
+        else {
+          const by = {}; h.forEach(r => { const k = (GAMES[r.jogo] ? GAMES[r.jogo].name : r.jogo) + ' · ' + (CONDS[r.modo] || r.modo); (by[k] = by[k] || []).push(r); });
+          const avg = (a, k) => a.reduce((s, r) => s + (+r[k] || 0), 0) / a.length;
+          text(M, y - 12, 'Média por jogo e condição', 12, true); y -= 20;
+          table([{ t: 'Jogo · condição', w: 260 }, { t: 'Rodadas', w: 70 }, { t: 'Tempo médio', w: 90 }, { t: 'Quedas médias', w: 95 }, { t: 'Reinícios médios', w: 105 }],
+            Object.entries(by).map(([k, a]) => [k, a.length, fmt(avg(a, 'tempo')), num(avg(a, 'quedas').toFixed(1)), num(avg(a, 'reinicios').toFixed(1))]));
+          if (y < M + 80) newPage();
+          text(M, y - 12, 'Todas as rodadas', 12, true); y -= 20;
+          table([{ t: '#', w: 24 }, { t: 'Dupla', w: 80 }, { t: 'Jogo', w: 52 }, { t: 'Condição', w: 100 }, { t: 'Cenário', w: 70 }, { t: 'Animal J1', w: 50 }, { t: 'Animal J2', w: 50 },
+            { t: 'Tempo', w: 46 }, { t: 'Quedas', w: 40 }, { t: 'Reinícios', w: 46 }, { t: 'Fase 1', w: 32 }, { t: 'Fase 2', w: 32 }, { t: 'Fase 3', w: 32 }, { t: 'Fase 4', w: 32 }, { t: 'Fase 5', w: 32 }, { t: 'Hora', w: 36 }],
+            h.map(r => [r.n, r.dupla, GAMES[r.jogo] ? GAMES[r.jogo].name : r.jogo, CONDS[r.modo] || r.modo, r.cenario || '—', r.a1 || '—', r.a2 || '—',
+              fmt(+r.tempo || 0), r.quedas, r.reinicios ?? '—', num(r.f1), num(r.f2), num(r.f3), num(r.f4), num(r.f5), r.hora || '—']));
+          text(M, y - 4, 'Tempos das fases em segundos. Quedas = soma das quedas dos dois jogadores na rodada.', 8, false, [0.38, 0.42, 0.55]);
+        }
+        pages.push(ops);
+        // rodapé com número da página
+        pages.forEach((p, i) => { ops = p; text(W - M - 70, M - 14, `Página ${i + 1} de ${pages.length}`, 8, false, [0.5, 0.53, 0.62]); });
+        // monta o arquivo PDF
+        const objs = [];
+        objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+        objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+        objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+        const kids = [];
+        pages.forEach((p, i) => {
+          const pn = 5 + i * 2, cn = pn + 1, stream = p.join('\n');
+          objs[pn] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${Hh}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cn} 0 R >>`;
+          objs[cn] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
+          kids.push(pn + ' 0 R');
+        });
+        objs[2] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${pages.length} >>`;
+        let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const offs = [];
+        for (let i = 1; i < objs.length; i++) { offs[i] = out.length; out += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+        const xref = out.length;
+        out += `xref\n0 ${objs.length}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+        out += `trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+        const bytes = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+        return bytes;
+      }
       function showHistory() {
         state = 'hist'; const h = loadHist(), by = {};
         h.forEach(r => { const k = (GAMES[r.jogo] ? GAMES[r.jogo].name : r.jogo) + ' · ' + (CONDS[r.modo] || r.modo); (by[k] = by[k] || []).push(r); });
@@ -2044,11 +2173,16 @@
   ${h.slice().reverse().map(r => `<tr><td>${r.n}</td><td>${esc(r.dupla)}</td><td>${GAMES[r.jogo] ? GAMES[r.jogo].name : r.jogo}</td><td>${CONDS[r.modo] || r.modo}</td><td>${fmt(r.tempo)}</td><td>${r.quedas}</td><td>${r.hora}</td></tr>`).join('')}</table>`
             : '<p>Nenhuma rodada registrada ainda.</p>'}
   <p class="sub">Os dados ficam salvos só neste navegador. Exporte antes de fechar.</p>
-  <div class="row"><button class="primary" id="menu">Voltar ao menu</button><button id="csv">Baixar CSV</button><button id="copy">Copiar tabela</button><button id="clr">Limpar histórico</button></div>`, true);
+  <div class="row"><button class="primary" id="menu">Voltar ao menu</button><button id="pdf">Baixar PDF</button><button id="copy">Copiar tabela</button><button id="clr">Limpar histórico</button></div>`, true);
         $('menu').onclick = showMenu;
         const csv = () => ['rodada;dupla;jogo;condicao;cenario;animal_j1;animal_j2;tempo_total_s;quedas;itens;reinicios;fase1_s;fase2_s;fase3_s;fase4_s;fase5_s;hora']
           .concat(h.map(r => [r.n, r.dupla, GAMES[r.jogo] ? GAMES[r.jogo].name : r.jogo, CONDS[r.modo] || r.modo, r.cenario, r.a1, r.a2, r.tempo, r.quedas, r.itens, r.reinicios, r.f1, r.f2, r.f3, r.f4 ?? '', r.f5 ?? '', r.hora].map(v => String(v).replace('.', ',').replace(/;/g, ',')).join(';'))).join('\n');
-        $('csv').onclick = () => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv()], { type: 'text/csv' })); a.download = 'conecta-dupla-rodadas.csv'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { } };
+        $('pdf').onclick = () => {
+          try {
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([historyPdf(h)], { type: 'application/pdf' }));
+            a.download = 'conecta-dupla-historico.pdf'; document.body.appendChild(a); a.click(); a.remove();
+          } catch (e) { $('pdf').textContent = 'Não foi possível gerar o PDF'; }
+        };
         $('copy').onclick = async () => { try { await navigator.clipboard.writeText(csv().replace(/;/g, '\t')); $('copy').textContent = 'Copiado ✓'; } catch (e) { $('copy').textContent = 'Não foi possível copiar'; } };
         let armed = false; $('clr').onclick = () => { if (!armed) { armed = true; $('clr').textContent = 'Clique de novo para apagar'; return; } saveHist([]); showHistory(); };
       }
@@ -2091,7 +2225,7 @@
       showMenu(); requestAnimationFrame(frame);
 
       window.__cd = {
-        get camX() { return camX }, get COLS() { return COLS }, drawAnimal, draw, cv, PC,
+        get camX() { return camX }, get COLS() { return COLS }, historyPdf, drawAnimal, draw, cv, PC,
         get stats() { return stats }, get toast() { return toast }, get state() { return state }, get players() { return players }, get rope() { return rope }, get lvl() { return lvl }, keys,
         setMode(m) { gameMode = m }, setTheme(i) { themeIdx = i; initFx(); if (grid.length) renderTerrain(); }, loadLevel, startLevel, showChars, showThemes, setPlay() { state = 'play'; hide(); }, step
       };
